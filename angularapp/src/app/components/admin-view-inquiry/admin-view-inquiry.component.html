@@ -1,0 +1,140 @@
+<app-adminnav></app-adminnav>
+
+<div class="inquiry-page">
+  <div class="page-container">
+    <h2 class="page-heading">Manage Property Inquiries</h2>
+
+    <div *ngIf="actionError" class="validation-error" id="inquiryActionError">{{ actionError }}</div>
+
+    <!-- Filter Bar matching screenshot page 32 -->
+    <div class="filter-bar">
+      <!-- Search Input for Pagination -->
+      <input type="text" class="filter-dropdown" placeholder="Search keyword..." [(ngModel)]="keyword" (keyup.enter)="onSearch()" style="width: 200px;" id="searchKeyword">
+      <button class="btn btn-sm btn-primary" (click)="onSearch()" style="margin-right: 10px;">Search</button>
+
+      <select class="filter-dropdown" [(ngModel)]="selectedPriority" (change)="onFilterChange()" id="filterPriority">
+        <option [value]="allPriorities">{{ allPriorities }}</option>
+        <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+      </select>
+
+      <select class="filter-dropdown" [(ngModel)]="selectedStatus" (change)="onFilterChange()" id="filterStatus">
+        <option [value]="allStatuses">{{ allStatuses }}</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+
+      <app-date-range-filter (rangeChange)="onDateRangeChange($event)"></app-date-range-filter>
+
+      <app-export-button entity="inquiries" [filters]="exportFilters"></app-export-button>
+    </div>
+
+    <!-- Empty State matching screenshot page 32 -->
+    <div *ngIf="inquiries.length === 0 && !loading" class="empty-box" id="noInquiriesMessage">
+      No inquires found
+    </div>
+
+    <!-- Inquiries Table -->
+    <div *ngIf="inquiries.length > 0" class="table-container">
+      <table class="inquiry-table" id="inquiriesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Property</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Inquiry Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let inq of inquiries">
+            <td>{{ inq.inquiryId }}</td>
+            <td>{{ getUserDisplay(inq) }}</td>
+            <td>{{ getUserEmail(inq) }}</td>
+            <td>{{ getUserMobile(inq) }}</td>
+            <td>{{ getPropertyDisplay(inq) }}</td>
+            <td class="msg-col">{{ inq.message }}</td>
+            <td>
+              <select
+                class="status-select"
+                [ngModel]="inq.status"
+                (ngModelChange)="onStatusChange(inq, $event)"
+                [id]="'statusSelect_' + inq.inquiryId"
+              >
+                <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+              </select>
+            </td>
+            <td>
+              <span class="priority-tag" [class.priority-high]="inq.priority === priorityHigh" [class.priority-med]="inq.priority === priorityMedium">
+                {{ inq.priority }}
+              </span>
+            </td>
+            <td class="date-col">{{ inq.inquiryDate | date:'dd MMM yyyy' }}</td>
+            <td class="action-cell">
+              <button class="btn btn-sm btn-response" (click)="openResponseModal(inq)" [id]="'responseBtn_' + inq.inquiryId">Add Response</button>
+              <button class="btn btn-sm btn-delete" (click)="openDeleteModal(inq.inquiryId)" [id]="'deleteInqBtn_' + inq.inquiryId">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination-controls" *ngIf="totalPages > 1" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding: 10px; background: white; border-radius: 8px; border: 1px solid #e2e8f0;">
+      <button class="btn btn-secondary" [disabled]="page === 0" (click)="prevPage()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #f8fafc; cursor: pointer;">&laquo; Previous</button>
+      <span style="font-size: 0.9rem; color: #475569; font-weight: 500;">
+        Page <strong>{{ page + 1 }}</strong> of <strong>{{ totalPages }}</strong> 
+        <span style="margin-left: 10px; color: #94a3b8;">(Total: {{ totalElements }} records)</span>
+      </span>
+      <button class="btn btn-secondary" [disabled]="page >= totalPages - 1" (click)="nextPage()" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #f8fafc; cursor: pointer;">Next &raquo;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Response Modal matching screenshot page 32 -->
+<div *ngIf="showResponseModal" class="modal-overlay" id="responseModal">
+  <div class="modal-card">
+    <h3 class="modal-title">Add Response</h3>
+    <textarea
+      class="form-control response-textarea"
+      placeholder="Enter your response"
+      [(ngModel)]="adminResponseText"
+      id="responseTextArea"
+      rows="4"
+      [attr.maxlength]="rules.textMax"
+    ></textarea>
+    <div *ngIf="responseSubmitted && responseMissing" class="validation-error" id="responseRequiredError">
+      Response is required
+    </div>
+    <div *ngIf="responseSubmitted && responseLengthInvalid" class="validation-error" id="responseLengthError">
+      Response must be between {{ rules.adminResponseMin }} and {{ rules.textMax }} characters
+    </div>
+    <div *ngIf="responseError" class="validation-error" id="responseServerError">{{ responseError }}</div>
+
+    <div class="form-group" style="margin-top: 1rem; text-align: left;">
+      <label class="form-label" style="font-size: 0.85rem;">Status:</label>
+      <select class="form-control" [(ngModel)]="responseStatus">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="modal-btn-row">
+      <button class="btn btn-submit-response" (click)="submitResponse()" id="submitResponseBtn">Submit</button>
+      <button class="btn btn-cancel-response" (click)="closeResponseModal()" id="cancelResponseBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal matching screenshot page 33 -->
+<div *ngIf="showDeleteModal" class="modal-overlay" id="deleteInquiryModal">
+  <div class="modal-content">
+    <h3>Are you sure you want to delete this inquiry?</h3>
+    <div class="modal-actions">
+      <button class="btn btn-danger" (click)="confirmDelete()" id="confirmDeleteInqBtn">Yes, Delete</button>
+      <button class="btn btn-secondary" (click)="cancelDelete()" id="cancelDeleteInqBtn">Cancel</button>
+    </div>
+  </div>
+</div>

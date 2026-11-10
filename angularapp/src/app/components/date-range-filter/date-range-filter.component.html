@@ -1,0 +1,14 @@
+<span class="date-filter">
+  <select class="date-select" [(ngModel)]="preset" (change)="onPresetChange()" id="filterDateRange" aria-label="Date range">
+    <option *ngFor="let p of presets" [value]="p.value">{{ p.label }}</option>
+  </select>
+
+  <ng-container *ngIf="isCustom">
+    <label class="date-label" for="filterFromDate">From</label>
+    <input type="date" class="date-input" id="filterFromDate" [(ngModel)]="customFrom" [max]="customTo || today" (change)="onCustomChange()">
+    <label class="date-label" for="filterToDate">To</label>
+    <input type="date" class="date-input" id="filterToDate" [(ngModel)]="customTo" [min]="customFrom" [max]="today" (change)="onCustomChange()">
+  </ng-container>
+
+  <span *ngIf="errorMessage" class="date-error" id="dateRangeError">{{ errorMessage }}</span>
+</span>

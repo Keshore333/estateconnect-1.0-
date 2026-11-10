@@ -1,0 +1,13 @@
+<div class="error-page-container">
+    <div class="error-card">
+      <div class="error-code" *ngIf="statusCode">{{ statusCode }}</div>
+      <h1 class="error-title">Something Went Wrong</h1>
+      <p class="error-subtitle">{{ errorMessage }}</p>
+      
+      <div class="error-actions">
+        <button class="btn-error-action" (click)="goBack()" id="goBackBtn">Go Back</button>
+        <button class="btn-error-primary" (click)="goHome()" id="goHomeBtn">Go Home</button>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,73 @@
+.user-inquiries-page {
+    min-height: calc(100vh - 60px);
+    background: #000000;
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .page-heading {
+    color: #fbbf24;
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+  
+  .empty-box {
+    background: #11141c;
+    border: 1px solid #333;
+    color: #fbbf24;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+    border-radius: 4px;
+  }
+  
+  .user-inq-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: #000000;
+    border: 1px solid #333;
+  }
+  
+  .user-inq-table th {
+    background: #fbbf24;
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #d97706;
+  }
+  
+  .user-inq-table td {
+    padding: 0.85rem 1rem;
+    border: 1px solid #222;
+    color: #e5e7eb;
+    font-size: 0.85rem;
+  }
+  
+  .status-badge {
+    font-weight: 600;
+    color: #fbbf24;
+  }
+  
+  .status-resolved {
+    color: #34d399;
+  }
+  
+  .admin-response-cell {
+    color: #cbd5e1;
+    font-style: italic;
+  }
+  

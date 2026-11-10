@@ -1,0 +1,32 @@
+<nav class="navbar" id="adminNavbar">
+    <div class="nav-container">
+      <a routerLink="/admin/home" class="nav-brand">Property Nexus</a>
+  
+      <div class="nav-user-badge" id="adminUserBadge">
+        {{ username }} / {{ role }}
+      </div>
+  
+      <div class="nav-links">
+        <a routerLink="/admin/home" routerLinkActive="active" class="nav-link" id="navHome">Home</a>
+        <a routerLink="/admin/control-panel" routerLinkActive="active" class="nav-link" id="navControlPanel">Control Panel</a>
+        <a routerLink="/admin/view-properties" routerLinkActive="active" class="nav-link" id="navViewProperties">View Properties</a>
+        <a routerLink="/admin/add-property" routerLinkActive="active" class="nav-link" id="navAddProperty">Add Property</a>
+        <a routerLink="/admin/view-inquiry" routerLinkActive="active" class="nav-link" id="navInquiries">Inquiries</a>
+        <a routerLink="/admin/view-feedback" routerLinkActive="active" class="nav-link" id="navFeedback">Feedback</a>
+        <a routerLink="/admin/add-admin" routerLinkActive="active" class="nav-link" id="navAddAdmin">Add Admin</a>
+        <button class="nav-logout-btn" (click)="openLogoutModal()" id="adminLogoutButton">Logout</button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Logout Confirmation Modal -->
+  <div *ngIf="showLogoutModal" class="modal-overlay" id="logoutModal">
+    <div class="modal-content">
+      <h3>Are you sure you want to logout?</h3>
+      <div class="modal-actions">
+        <button class="btn btn-primary" (click)="confirmLogout()" id="confirmLogoutButton">Yes, Logout</button>
+        <button class="btn btn-secondary" (click)="cancelLogout()" id="cancelLogoutButton">Cancel</button>
+      </div>
+    </div>
+  </div>
+  

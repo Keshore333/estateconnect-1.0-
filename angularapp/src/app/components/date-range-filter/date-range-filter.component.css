@@ -1,0 +1,31 @@
+.date-filter {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.date-select,
+.date-input {
+  background: #1e1e1e;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* Make the browser's calendar icon visible on the dark input. */
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.date-label {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.date-error {
+  color: #dc2626;
+  font-size: 0.8rem;
+}

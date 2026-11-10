@@ -1,0 +1,38 @@
+.oauth-callback-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #f5f7fa;
+  }
+  
+  .oauth-callback-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+  
+  .oauth-callback-card h2 {
+    margin-bottom: 16px;
+  }
+  
+  .auth-error-alert {
+    margin: 16px 0;
+    padding: 12px;
+    color: #b42318;
+    background-color: #fef3f2;
+    border: 1px solid #fecdca;
+    border-radius: 6px;
+  }
+  
+  .callback-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }

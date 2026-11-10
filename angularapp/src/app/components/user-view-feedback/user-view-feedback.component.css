@@ -1,0 +1,210 @@
+.user-feedback-page {
+    min-height: calc(100vh - 60px);
+    background-color: #121212;
+    color: #fff;
+    padding: 30px 20px;
+  }
+  
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .page-heading {
+    text-align: center;
+    color: #e5a93b;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+  
+  .empty-box {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    color: #888;
+    font-size: 16px;
+    max-width: 600px;
+    margin: 40px auto;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    border: 1px solid #2d2d2d;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  
+  .user-fb-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  
+  .user-fb-table th {
+    background-color: #e5a93b;
+    color: #000;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .user-fb-table td {
+    padding: 14px;
+    border-bottom: 1px solid #262626;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  
+  .user-fb-table tbody tr:hover {
+    background-color: #222;
+  }
+  
+  .feedback-text-cell {
+    max-width: 280px;
+    line-height: 1.5;
+  }
+  
+  .category-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #ddd;
+  }
+  
+  .sentiment-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .sentiment-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    width: fit-content;
+  }
+  
+  .sentiment-positive {
+    background-color: rgba(39, 174, 96, 0.2);
+    color: #2ecc71;
+    border: 1px solid #27ae60;
+  }
+  
+  .sentiment-negative {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid #c0392b;
+  }
+  
+  .sentiment-neutral {
+    background-color: rgba(149, 165, 166, 0.2);
+    color: #bdc3c7;
+    border: 1px solid #7f8c8d;
+  }
+  
+  .chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .chip {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  
+  .btn-delete {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-delete:hover {
+    background-color: #e74c3c;
+  }
+  
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .modal-card {
+    background-color: #1e1e1e;
+    border: 1px solid #e5a93b;
+    border-radius: 8px;
+    padding: 25px 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  }
+  
+  .modal-title {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+  
+  .btn-confirm-delete {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .btn-confirm-delete:hover {
+    background-color: #e74c3c;
+  }
+  
+  .btn-cancel {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .btn-cancel:hover {
+    background-color: #444;
+  }
+  

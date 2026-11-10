@@ -1,0 +1,95 @@
+<app-usernav></app-usernav>
+
+<div class="page-container">
+  <div class="inquiry-form-card">
+    <h2 class="form-heading">Submit Your Inquiry</h2>
+
+    <div *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="submitInquiry()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="inquiryProperty">Property: <span class="required-star">*</span></label>
+        <select
+          id="inquiryProperty"
+          name="propertyId"
+          class="form-control"
+          [(ngModel)]="selectedPropertyId"
+          required
+        >
+          <option [ngValue]="null" disabled>Select Property</option>
+          <option *ngFor="let p of properties" [ngValue]="p.propertyId">
+            {{ p.title }} ({{ p.location }})
+          </option>
+        </select>
+        <div *ngIf="submitted && !selectedPropertyId" class="validation-error">Please select a property</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inquiryMessage">Message: <span class="required-star">*</span></label>
+        <textarea
+          id="inquiryMessage"
+          name="message"
+          class="form-control"
+          placeholder="e.g. Hey, I need this."
+          [(ngModel)]="message"
+          rows="3"
+          [attr.maxlength]="rules.textMax"
+          required
+        ></textarea>
+        <div *ngIf="submitted && !message" class="validation-error">Message is required</div>
+        <div *ngIf="submitted && messageLengthInvalid" class="validation-error" id="inquiryMessageLengthError">
+          Message must be between {{ rules.messageMin }} and {{ rules.textMax }} characters
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inquiryPriority">Priority: <span class="required-star">*</span></label>
+        <select
+          id="inquiryPriority"
+          name="priority"
+          class="form-control"
+          [(ngModel)]="priority"
+          required
+        >
+          <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+        </select>
+        <div *ngIf="submitted && priorityInvalid" class="validation-error">Please select a priority</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inquiryContact">Contact Details: <span class="required-star">*</span></label>
+        <input
+          type="text"
+          id="inquiryContact"
+          name="contactDetails"
+          class="form-control"
+          placeholder="Email and/or 10-digit phone number"
+          [(ngModel)]="contactDetails"
+          [attr.maxlength]="rules.textMax"
+          required
+        />
+        <div *ngIf="submitted && contactMissing" class="validation-error" id="inquiryContactRequiredError">
+          Contact details are required
+        </div>
+        <div *ngIf="submitted && contactInvalid" class="validation-error" id="inquiryContactFormatError">
+          Enter a valid email address or a 10-digit phone number
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-submit-inquiry" id="submitInquiryBtn" [disabled]="loading">
+        <span *ngIf="!loading">Submit Inquiry</span>
+        <span *ngIf="loading">Submitting...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal matching screenshot page 39 -->
+<div *ngIf="showSuccessModal" class="modal-overlay" id="inquirySuccessModal">
+  <div class="modal-card">
+    <p class="modal-text">Inquiry Submitted Successfully!</p>
+    <div class="modal-btn-row">
+      <button class="btn btn-ok" (click)="onModalOk()" id="inquiryOkBtn">OK</button>
+    </div>
+  </div>
+</div>

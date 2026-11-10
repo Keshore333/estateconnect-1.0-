@@ -1,0 +1,106 @@
+.page-container {
+    min-height: calc(100vh - 60px);
+    background: #0c0d11;
+    padding: 3rem 1.5rem;
+  }
+  
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .admin-card {
+    background: #000;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 2rem;
+    align-self: start;
+  }
+  
+  .admin-card-wide {
+    grid-column: 1 / -1;
+  }
+  
+  .form-heading {
+    color: #fbbf24;
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-label {
+    color: #fbbf24;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  
+  .form-control {
+    background: #1e1e1e;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    width: 100%;
+  }
+  
+  .form-control:focus {
+    border-color: #fbbf24;
+    outline: none;
+  }
+  
+  .btn-gold {
+    background: #fbbf24;
+    color: #000;
+    font-weight: 700;
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    margin-top: 1rem;
+    cursor: pointer;
+  }
+  
+  .btn-gold:hover { background: #f59e0b; }
+  .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
+  
+  .alert-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    padding: 0.6rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .empty-note {
+    color: #aaa;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  
+  .table-wrap { overflow-x: auto; }
+  
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+  }
+  
+  .admin-table th {
+    color: #fbbf24;
+    text-align: left;
+    border-bottom: 1px solid #fbbf24;
+    padding: 0.6rem;
+  }
+  
+  .admin-table td {
+    border-bottom: 1px solid #333;
+    padding: 0.6rem;
+  }

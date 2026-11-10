@@ -1,0 +1,35 @@
+<app-usernav></app-usernav>
+
+<div class="user-properties-page">
+  <div class="page-container">
+    <h2 class="page-heading">Explore Properties</h2>
+
+    <!-- Empty State matching screenshot page 37 -->
+    <div *ngIf="properties.length === 0 && !loading" class="empty-box" id="noPropertiesMessage">
+      No properties available at the moment. Please check back later.
+    </div>
+
+    <!-- Properties Cards Grid matching screenshot page 38 -->
+    <div *ngIf="properties.length > 0" class="properties-grid" id="propertiesGrid">
+      <div *ngFor="let prop of properties" class="property-card" [id]="'propertyCard_' + prop.propertyId">
+        <h3 class="prop-card-title">{{ prop.title }}</h3>
+        <p class="prop-card-desc">{{ prop.description }}</p>
+        <p class="prop-card-info"><strong>Location:</strong> {{ prop.location }}</p>
+        <p class="prop-card-info"><strong>Price:</strong> {{ prop.price | currency:'INR':'symbol':'1.0-0' }}</p>
+        <p class="prop-card-info"><strong>Type:</strong> {{ prop.type }}</p>
+        <p class="prop-card-info"><strong>Status:</strong> {{ prop.status }}</p>
+
+        <button class="btn btn-inquire" (click)="inquireProperty(prop)" [id]="'inquireBtn_' + prop.propertyId" type="button">
+          Inquire
+        </button>
+      </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="pagination-controls" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <button class="btn" [disabled]="page === 0" (click)="previousPage()" style="padding: 8px 16px; background-color: #fbbf24; color: white; border: none; border-radius: 4px; cursor: pointer;" [style.opacity]="page === 0 ? '0.5' : '1'">Previous</button>
+      <span style="font-weight: bold; color: #333;">Page {{ page + 1 }} of {{ totalPages }}</span>
+      <button class="btn" [disabled]="page === totalPages - 1" (click)="nextPage()" style="padding: 8px 16px; background-color: #fbbf24; color: white; border: none; border-radius: 4px; cursor: pointer;" [style.opacity]="page === totalPages - 1 ? '0.5' : '1'">Next</button>
+    </div>
+  </div>
+</div>

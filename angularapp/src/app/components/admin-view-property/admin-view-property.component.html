@@ -1,0 +1,98 @@
+<app-adminnav></app-adminnav>
+
+<div class="view-properties-page">
+  <div class="page-container">
+    <h2 class="page-heading">Manage Properties</h2>
+
+    <!-- Search and Filter Bar -->
+    <div class="filter-controls">
+      <div class="search-box">
+        <label for="searchTitle">Search by:</label>
+        <input
+          type="text"
+          id="searchTitle"
+          class="filter-input"
+          placeholder="Property Title"
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()"
+        />
+      </div>
+
+      <div class="type-filter-box">
+        <label for="filterType">Filter by Type:</label>
+        <select
+          id="filterType"
+          class="filter-select"
+          [(ngModel)]="selectedType"
+          (change)="onTypeChange()"
+        >
+          <option [value]="allTypes">{{ allTypes }}</option>
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+
+      <app-export-button entity="properties" [filters]="{ keyword: searchTerm, type: selectedType }"></app-export-button>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredProperties.length === 0 && !loading" class="empty-message-box" id="emptyMessage">
+      No properties available. Add some properties to view here.
+    </div>
+
+    <!-- Properties Table -->
+    <div *ngIf="filteredProperties.length > 0" class="table-container">
+      <table class="property-table" id="propertiesTable">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prop of filteredProperties; let i = index">
+            <td>{{ page * size + i + 1 }}</td>
+            <td class="prop-title">{{ prop.title }}</td>
+            <td class="prop-desc">{{ prop.description }}</td>
+            <td>{{ prop.location }}</td>
+            <td class="prop-price">{{ prop.price | currency:'INR':'symbol':'1.0-0' }}</td>
+            <td>{{ prop.type }}</td>
+            <td>
+              <span class="status-tag" [class.status-avail]="prop.status === statusAvailable" [class.status-sold]="prop.status === statusSold">
+                {{ prop.status }}
+              </span>
+            </td>
+            <td class="action-cell">
+              <button type="button" class="btn btn-action-edit" (click)="editProperty(prop.propertyId)" [id]="'editBtn_' + prop.propertyId">Edit</button>
+              <button type="button" class="btn btn-action-delete" (click)="openDeleteModal(prop.propertyId)" [id]="'deleteBtn_' + prop.propertyId">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="pagination-controls" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <button class="btn" [disabled]="page === 0" (click)="previousPage()">Previous</button>
+      <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+      <button class="btn" [disabled]="page === totalPages - 1" (click)="nextPage()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div *ngIf="showDeleteModal" class="modal-overlay" id="deleteModal">
+  <div class="modal-content">
+    <h3>Are you sure you want to delete this property?</h3>
+    <p class="delete-warning" id="deleteWarning">All inquiries and feedback for this property will be deleted too.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()" id="confirmDeleteButton">Yes, Delete</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelDelete()" id="cancelDeleteButton">Cancel</button>
+    </div>
+  </div>
+</div>

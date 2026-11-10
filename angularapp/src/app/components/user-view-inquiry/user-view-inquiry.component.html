@@ -1,0 +1,51 @@
+<app-usernav></app-usernav>
+
+<div class="user-inquiries-page">
+  <div class="page-container">
+    <h2 class="page-heading">Your Inquiries</h2>
+
+    <div *ngIf="errorMessage" class="validation-error" id="userInquiriesError">{{ errorMessage }}</div>
+
+    <!-- Empty State matching screenshot page 39 -->
+    <div *ngIf="inquiries.length === 0 && !loading" class="empty-box" id="noDataFoundMessage">
+      No Data Found
+    </div>
+
+    <!-- User Inquiries Table matching screenshot page 40 -->
+    <div *ngIf="inquiries.length > 0" class="table-container">
+      <table class="user-inq-table" id="userInquiriesTable">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Message</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Admin Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let inq of inquiries">
+            <td>{{ getPropertyTitle(inq) }}</td>
+            <td>{{ inq.message }}</td>
+            <td>{{ inq.priority }}</td>
+            <td>
+              <span class="status-badge" [class.status-resolved]="inq.status === statusResolved">
+                {{ inq.status || statusPending }}
+              </span>
+            </td>
+            <td class="admin-response-cell">
+              {{ inq.adminResponse || noResponseLabel }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="pagination-controls" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <button class="btn" [disabled]="page === 0" (click)="previousPage()" style="padding: 8px 16px; background-color: #fbbf24; color: white; border: none; border-radius: 4px; cursor: pointer;" [style.opacity]="page === 0 ? '0.5' : '1'">Previous</button>
+      <span style="font-weight: bold; color: #333;">Page {{ page + 1 }} of {{ totalPages }}</span>
+      <button class="btn" [disabled]="page === totalPages - 1" (click)="nextPage()" style="padding: 8px 16px; background-color: #fbbf24; color: white; border: none; border-radius: 4px; cursor: pointer;" [style.opacity]="page === totalPages - 1 ? '0.5' : '1'">Next</button>
+    </div>
+  </div>
+</div>

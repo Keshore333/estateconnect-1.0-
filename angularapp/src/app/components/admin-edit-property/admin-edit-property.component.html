@@ -1,0 +1,115 @@
+<app-adminnav></app-adminnav>
+
+<div class="page-container">
+  <div class="property-form-card">
+    <h2 class="form-heading">Edit Property</h2>
+
+    <div *ngIf="errorMessage" class="error-text">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="updateProperty()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="editTitle">Title: <span class="required-star">*</span></label>
+        <input
+          type="text"
+          id="editTitle"
+          name="title"
+          class="form-control"
+          [(ngModel)]="property.title"
+          [attr.maxlength]="rules.titleMax"
+          required
+        />
+        <div *ngIf="submitted && !property.title" class="validation-error">Title is required</div>
+        <div *ngIf="submitted && fieldErrors.title" class="validation-error">{{ fieldErrors.title }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editDesc">Description: <span class="required-star">*</span></label>
+        <textarea
+          id="editDesc"
+          name="description"
+          class="form-control"
+          [(ngModel)]="property.description"
+          [attr.maxlength]="rules.descriptionMax"
+          rows="3"
+          required
+        ></textarea>
+        <div *ngIf="submitted && !property.description" class="validation-error">Description is required</div>
+        <div *ngIf="submitted && fieldErrors.description" class="validation-error">{{ fieldErrors.description }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editLocation">Location: <span class="required-star">*</span></label>
+        <input
+          type="text"
+          id="editLocation"
+          name="location"
+          class="form-control"
+          [(ngModel)]="property.location"
+          [attr.maxlength]="rules.locationMax"
+          required
+        />
+        <div *ngIf="submitted && !property.location" class="validation-error">Location is required</div>
+        <div *ngIf="submitted && fieldErrors.location" class="validation-error">{{ fieldErrors.location }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editPrice">Price: <span class="required-star">*</span></label>
+        <input
+          type="number"
+          id="editPrice"
+          name="price"
+          class="form-control"
+          [(ngModel)]="property.price"
+          min="1"
+          [attr.max]="rules.priceMax"
+          required
+        />
+        <div *ngIf="submitted && (!property.price || property.price <= 0)" class="validation-error">Valid price is required</div>
+        <div *ngIf="submitted && fieldErrors.price" class="validation-error">{{ fieldErrors.price }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editType">Type: <span class="required-star">*</span></label>
+        <select
+          id="editType"
+          name="type"
+          class="form-control"
+          [(ngModel)]="property.type"
+          required
+        >
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+        <div *ngIf="submitted && fieldErrors.type" class="validation-error">{{ fieldErrors.type }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editStatus">Status: <span class="required-star">*</span></label>
+        <select
+          id="editStatus"
+          name="status"
+          class="form-control"
+          [(ngModel)]="property.status"
+          required
+        >
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+        <div *ngIf="submitted && fieldErrors.status" class="validation-error">{{ fieldErrors.status }}</div>
+      </div>
+
+      <button type="submit" class="btn btn-update-property" id="updatePropertyButton" [disabled]="loading">
+        <span *ngIf="!loading">Update Property</span>
+        <span *ngIf="loading">Updating...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div *ngIf="showSuccessModal" class="modal-overlay" id="updateSuccessModal">
+  <div class="modal-content">
+    <h3>Property updated successfully!</h3>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" (click)="onModalOk()" id="updateModalOkButton">Close</button>
+    </div>
+  </div>
+</div>

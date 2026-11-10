@@ -1,0 +1,69 @@
+<app-adminnav></app-adminnav>
+
+<div class="control-panel-page">
+  <div class="page-container">
+    <h2 class="page-heading">Admin Control Panel</h2>
+
+    <div *ngIf="errorMessage" class="validation-error" id="controlPanelError">{{ errorMessage }}</div>
+
+    <div *ngIf="!hasData && !loading && !errorMessage" class="empty-state" id="noDataAvailable">
+      No data available
+    </div>
+
+    <!-- 5 Metrics Cards matching screenshot page 35 -->
+    <div class="metrics-grid" id="metricsCards">
+      <div class="metric-card" id="cardTotalFeedbacks">
+        <h4 class="metric-title">Total Feedbacks</h4>
+        <div class="metric-value">{{ totalFeedbacks }}</div>
+      </div>
+
+      <div class="metric-card" id="cardTotalInquiries">
+        <h4 class="metric-title">Total Inquiries</h4>
+        <div class="metric-value">{{ totalInquiries }}</div>
+      </div>
+
+      <div class="metric-card" id="cardTotalProperties">
+        <h4 class="metric-title">Total Properties</h4>
+        <div class="metric-value">{{ totalProperties }}</div>
+      </div>
+
+      <div class="metric-card" id="cardUnresolvedInquiries">
+        <h4 class="metric-title">Unresolved Inquiries</h4>
+        <div class="metric-value">{{ unresolvedInquiries }}</div>
+      </div>
+
+      <div class="metric-card" id="cardHighPriorityInquiries">
+        <h4 class="metric-title">High Priority Inquiries</h4>
+        <div class="metric-value">{{ highPriorityInquiries }}</div>
+      </div>
+    </div>
+
+    <!-- Detailed Information Section matching screenshot page 35 -->
+    <div class="detailed-section" *ngIf="properties.length > 0">
+      <h3 class="detailed-title">Detailed Information</h3>
+      <h4 class="sub-heading">
+        Newest {{ recentCount }} Properties
+        <a routerLink="/admin/view-property" class="view-all-link" id="viewAllPropertiesLink">View all {{ totalProperties }} &raquo;</a>
+      </h4>
+
+      <div class="table-container">
+        <table class="detail-table" id="controlPanelPropertiesTable">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Location</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of properties">
+              <td>{{ p.title }}</td>
+              <td>{{ p.location }}</td>
+              <td>{{ p.price | currency:'INR':'symbol':'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

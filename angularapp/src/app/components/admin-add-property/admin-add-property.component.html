@@ -1,0 +1,123 @@
+<app-adminnav></app-adminnav>
+
+<div class="page-container">
+  <div class="property-form-card">
+    <h2 class="form-heading">Add New Property</h2>
+
+    <form (ngSubmit)="addProperty()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="title">Title: <span class="required-star">*</span></label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          placeholder="e.g. A pool villa"
+          [(ngModel)]="property.title"
+          [attr.maxlength]="rules.titleMax"
+          required
+        />
+        <div *ngIf="submitted && !property.title" class="validation-error">Title is required</div>
+        <div *ngIf="submitted && fieldErrors.title" class="validation-error">{{ fieldErrors.title }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="description">Description: <span class="required-star">*</span></label>
+        <textarea
+          id="description"
+          name="description"
+          class="form-control"
+          placeholder="e.g. A 6000sq villa"
+          [(ngModel)]="property.description"
+          [attr.maxlength]="rules.descriptionMax"
+          rows="3"
+          required
+        ></textarea>
+        <div *ngIf="submitted && !property.description" class="validation-error">Description is required</div>
+        <div *ngIf="submitted && fieldErrors.description" class="validation-error">{{ fieldErrors.description }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="location">Location: <span class="required-star">*</span></label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          class="form-control"
+          placeholder="e.g. Coimbatore, Tamil Nadu"
+          [(ngModel)]="property.location"
+          [attr.maxlength]="rules.locationMax"
+          required
+        />
+        <div *ngIf="submitted && !property.location" class="validation-error">Location is required</div>
+        <div *ngIf="submitted && fieldErrors.location" class="validation-error">{{ fieldErrors.location }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="price">Price: <span class="required-star">*</span></label>
+        <input
+          type="number"
+          id="price"
+          name="price"
+          class="form-control"
+          placeholder="e.g. 71000000"
+          [(ngModel)]="property.price"
+          min="1"
+          [attr.max]="rules.priceMax"
+          required
+        />
+        <div *ngIf="submitted && (!property.price || property.price <= 0)" class="validation-error">Valid price is required</div>
+        <div *ngIf="submitted && fieldErrors.price" class="validation-error">{{ fieldErrors.price }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="type">Type: <span class="required-star">*</span></label>
+        <select
+          id="type"
+          name="type"
+          class="form-control"
+          [(ngModel)]="property.type"
+          required
+        >
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+        <div *ngIf="submitted && fieldErrors.type" class="validation-error">{{ fieldErrors.type }}</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="status">Status: <span class="required-star">*</span></label>
+        <select
+          id="status"
+          name="status"
+          class="form-control"
+          [(ngModel)]="property.status"
+          required
+        >
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+        <div *ngIf="submitted && fieldErrors.status" class="validation-error">{{ fieldErrors.status }}</div>
+      </div>
+
+      <button type="submit" class="btn btn-add-property" id="addPropertyButton" [disabled]="loading">
+        <span *ngIf="!loading">ADD PROPERTY</span>
+        <span *ngIf="loading">ADDING...</span>
+      </button>
+
+      
+      <div *ngIf="errorMessage" class="error-box" id="errorBox">
+        <p class="error-text">{{ errorMessage }}</p>
+        <button type="button" class="btn btn-close-error" (click)="closeError()" id="closeErrorButton">CLOSE</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div *ngIf="showSuccessModal" class="modal-overlay" id="propertySuccessModal">
+  <div class="modal-content">
+    <h3>Property added successfully!</h3>
+    <div class="modal-actions">
+      <button class="btn btn-primary" (click)="closeSuccessModal()" id="closeSuccessButton">CLOSE</button>
+    </div>
+  </div>
+</div>

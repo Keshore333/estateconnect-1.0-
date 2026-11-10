@@ -1,0 +1,69 @@
+<app-adminnav *ngIf="isAdmin"></app-adminnav>
+<app-usernav *ngIf="!isAdmin"></app-usernav>
+
+<div class="home-page-wrapper">
+  <!-- Hero Banner matching SRS Page 24 & Page 36 -->
+  <div class="hero-banner-section">
+    <img 
+      src="assets/images/home.webp" 
+      alt="Real Estate Property Nexus" 
+      class="hero-banner-image"
+      onerror="this.src='assets/images/homepage.webp'"
+    />
+    <div class="hero-banner-overlay">
+      <div class="hero-badge-container">
+        <!-- The image already has 'REAL ESTATE' in the sky directly above this box -->
+        <div class="hero-center-box">
+          <h1 class="hero-title">Property Nexus</h1>
+          <p class="hero-subtitle">Your gateway to luxurious properties and seamless property management</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Section matching SRS Page 25 & Page 37 -->
+  <div class="home-content-section">
+    <div class="home-info-card">
+      <!-- Top Image Strip inside card matching Page 25 screenshot -->
+      <div class="card-banner-strip">
+        <img 
+          src="assets/images/background.webp" 
+          alt="Property Nexus Properties" 
+          class="strip-image"
+          onerror="this.src='assets/images/home.webp'"
+        />
+      </div>
+
+      <div class="card-body">
+        <div class="section-block text-center">
+          <h2 class="welcome-heading">Welcome to Property Nexus</h2>
+          <p class="welcome-text">
+            Discover your dream home or manage your property inquiries with Property Nexus. Our platform connects you with top-tier residential and commercial properties while ensuring a smooth and hassle-free experience.
+          </p>
+        </div>
+
+        <hr class="gold-divider" />
+
+        <div class="section-block">
+          <h3 class="about-heading">About Us</h3>
+          <p class="about-text">
+            At Property Nexus, we are committed to bridging the gap between property buyers, renters, and sellers. Our innovative platform enables efficient property management, inquiries, and feedback collection.
+          </p>
+        </div>
+
+        <hr class="gold-divider" />
+
+        <div class="contact-box-container">
+          <div class="contact-card" id="contactCard">
+            <h4 class="contact-heading">Contact Us</h4>
+            <div class="contact-info">
+              <p class="contact-line"><span class="icon">📞</span> Phone: 123-456-7890</p>
+              <p class="contact-line"><span class="icon">✉️</span> Email: support@propertynexus.com</p>
+              <p class="contact-line"><span class="icon">📍</span> Address: 456 Real Estate Avenue, Suite 101, Miami, FL</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

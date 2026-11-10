@@ -1,0 +1,137 @@
+<app-adminnav></app-adminnav>
+
+<div class="feedback-page">
+  <div class="page-container">
+    <h2 class="page-heading">Feedback Received</h2>
+
+    <!-- Controls Row matching screenshot page 47-49 -->
+    <div class="filter-controls-row">
+      <div class="filter-item">
+        <label for="filterCategory">Filter by Category:</label>
+        <select
+          id="filterCategory"
+          class="filter-select"
+          [(ngModel)]="selectedCategory"
+          (change)="onFilterChange()"
+        >
+          <option [value]="allCategories">{{ allCategories }}</option>
+          <option value="Service">Service</option>
+          <option value="Pricing">Pricing</option>
+          <option value="Quality">Quality</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="filterSentiment">Filter by Sentiment:</label>
+        <select
+          id="filterSentiment"
+          class="filter-select"
+          [(ngModel)]="selectedSentiment"
+          (change)="onFilterChange()"
+        >
+          <option [value]="allSentiments">{{ allSentiments }}</option>
+          <option value="Positive">Positive</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Negative">Negative</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="filterDateRange">Posted:</label>
+        <app-date-range-filter (rangeChange)="onDateRangeChange($event)"></app-date-range-filter>
+      </div>
+
+      <app-export-button entity="feedback" [filters]="searchFilters"></app-export-button>
+
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="feedbacks.length === 0 && !loading" class="empty-box" id="noFeedbacksMessage">
+      No Feedbacks Found
+    </div>
+
+    <!-- Feedbacks Table -->
+    <div *ngIf="feedbacks.length > 0" class="table-container">
+      <table class="feedback-table" id="feedbackTable">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>User Name</th>
+            <th>Feedback</th>
+            <th>AI Sentiment</th>
+            <th>Posted Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fb of feedbacks; let i = index">
+            <td>{{ rowNumber(i) }}</td>
+            <td class="username-col">{{ getUserName(fb) }}</td>
+            <td class="feedback-text-col">{{ fb.feedbackText }}</td>
+            <td class="ai-col">
+              <span
+                *ngIf="fb.sentiment"
+                class="sentiment-badge"
+                [class.sent-positive]="fb.sentiment.toLowerCase() === 'positive'"
+                [class.sent-neutral]="fb.sentiment.toLowerCase() === 'neutral'"
+                [class.sent-negative]="fb.sentiment.toLowerCase() === 'negative'"
+              >
+                {{ fb.sentiment | uppercase }}
+              </span>
+              <span *ngIf="!fb.sentiment" class="sentiment-badge sent-na">N/A</span>
+
+              <div class="chips-container" *ngIf="parseTags(fb.aiTags).length > 0">
+                <span class="chip" *ngFor="let tag of parseTags(fb.aiTags)">{{ tag }}</span>
+              </div>
+            </td>
+            <td class="date-col">{{ fb.date | date:'dd MMM yyyy' }}</td>
+            <td class="actions-col">
+              <button class="btn btn-green-action" (click)="openProfile(fb)" [id]="'profileBtn_' + fb.feedbackId">Show Profile</button>
+              <button class="btn btn-green-action" (click)="openPropertyInfo(fb)" [id]="'propertyBtn_' + fb.feedbackId">View Property Info</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="pagination-controls" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <button class="btn" [disabled]="page === 0" (click)="previousPage()">Previous</button>
+      <span>Page {{ page + 1 }} of {{ totalPages }} (Total: {{ totalElements }} records)</span>
+      <button class="btn" [disabled]="page === totalPages - 1" (click)="nextPage()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Details Modal matching screenshot page 34 -->
+<div *ngIf="showProfileModal" class="modal-overlay" id="profileModal">
+  <div class="details-modal-card">
+    <h3 class="details-title">User Details</h3>
+    <div class="details-body" *ngIf="selectedUser; else noUser">
+      <p><strong>Email:</strong> {{ selectedUser?.email || 'N/A' }}</p>
+      <p><strong>Username:</strong> {{ selectedUser?.username || 'N/A' }}</p>
+      <p><strong>Mobile Number:</strong> {{ selectedUser?.mobileNumber || 'N/A' }}</p>
+    </div>
+    <ng-template #noUser>
+      <div class="details-body"><p>Unknown user</p></div>
+    </ng-template>
+    <button class="btn btn-modal-close" (click)="closeProfile()" id="closeProfileBtn">Close</button>
+  </div>
+</div>
+
+<!-- Property Details Modal matching screenshot page 34 -->
+<div *ngIf="showPropertyModal" class="modal-overlay" id="propertyDetailsModal">
+  <div class="details-modal-card">
+    <h3 class="details-title">Property Details</h3>
+    <div class="details-body" *ngIf="selectedProperty; else noProperty">
+      <p><strong>Title:</strong> {{ selectedProperty?.title || 'N/A' }}</p>
+      <p><strong>Location:</strong> {{ selectedProperty?.location || 'N/A' }}</p>
+      <p><strong>Price:</strong> {{ (selectedProperty?.price | currency:'INR':'symbol':'1.0-0') || 'N/A' }}</p>
+      <p><strong>Description:</strong> {{ selectedProperty?.description || 'N/A' }}</p>
+    </div>
+    <ng-template #noProperty>
+      <div class="details-body"><p>General feedback &ndash; not about a specific property.</p></div>
+    </ng-template>
+    <button class="btn btn-modal-close" (click)="closePropertyInfo()" id="closePropertyBtn">Close</button>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-visual">
+        <img src="assets/images/background.webp" alt="Property Nexus Luxury Properties" class="auth-bg-img" />
+        <div class="visual-overlay">
+          <h1 class="brand-logo">Property Nexus</h1>
+          <p class="brand-tagline">Connecting dreams to addresses</p>
+        </div>
+      </div>
+  
+      <div class="auth-form-container">
+        <h2 class="auth-title">Login</h2>
+  
+        <div *ngIf="errorMessage" class="auth-error-alert" id="errorMessage">
+          {{ errorMessage }}
+        </div>
+  
+        <form (ngSubmit)="login()" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email <span class="required-star">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email"
+              [(ngModel)]="email"
+              maxlength="100"
+              required
+            />
+            <div *ngIf="submitted && !email" class="validation-error" id="emailRequiredError">
+              Email is required
+            </div>
+            <div *ngIf="submitted && email && !emailRegex.test(email)" class="validation-error" id="emailFormatError">
+              Please enter a valid email address
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required-star">*</span></label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              [(ngModel)]="password"
+              required
+            />
+            <div *ngIf="submitted && !password" class="validation-error" id="passwordRequiredError">
+              Password is required
+            </div>
+
+            <div
+  *ngIf="
+    submitted &&
+    password &&
+    (password.length < 8 || password.length > 20)
+  "
+  class="validation-error"
+  id="passwordLengthError">
+
+  Password must be between 8 and 20 characters
+
+</div>
+            <div class="forgot-password-row">
+              <a routerLink="/forgot-password" class="signup-link" id="forgotPasswordLink">Forgot password?</a>
+            </div>
+          </div>
+  
+          <button type="submit" class="btn btn-primary btn-block" id="loginButton" [disabled]="loading">
+            <span *ngIf="!loading">Login</span>
+            <span *ngIf="loading">Logging in...</span>
+          </button>
+
+          <div class="oauth-divider">
+            <span>or</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-google btn-block"
+            id="googleLoginButton"
+            [disabled]="loading"
+            (click)="continueWithGoogle()"
+          >
+            Continue with Google
+          </button>
+  
+          <div class="auth-switch-link">
+            <span>Don't have an account? </span>
+            <a (click)="goToSignup()" class="signup-link" id="signupLink">Signup</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  

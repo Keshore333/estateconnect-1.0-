@@ -1,0 +1,123 @@
+.control-panel-page {
+    min-height: calc(100vh - 60px);
+    background: #000000;
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .page-container {
+    max-width: 1250px;
+    margin: 0 auto;
+  }
+  
+  .page-heading {
+    color: #fbbf24;
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+  
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+  
+  .metric-card {
+    background: #fbbf24;
+    color: #000000;
+    border-radius: 6px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25);
+    min-height: 140px;
+  }
+  
+  .metric-title {
+    color: #000000;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .metric-value {
+    color: #000000;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  
+  .detailed-section {
+    margin-top: 2rem;
+  }
+  
+  .detailed-title {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  
+  .sub-heading {
+    color: #fbbf24;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+    border: 1px solid #fbbf24;
+  }
+  
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: #000000;
+  }
+  
+  .detail-table th {
+    background: #000000;
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #fbbf24;
+  }
+  
+  .detail-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #222;
+    color: #e5e7eb;
+    font-size: 0.85rem;
+  }
+  
+  @media (max-width: 992px) {
+    .metrics-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+.view-all-link {
+  margin-left: 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}

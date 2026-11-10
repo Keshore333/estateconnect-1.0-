@@ -1,0 +1,325 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-visual">
+      <img src="assets/images/background.webp" alt="Property Nexus Properties" class="auth-bg-img" />
+      <div class="visual-overlay">
+        <h1 class="brand-logo">Property Nexus</h1>
+        <p class="brand-tagline">Begin your real estate journey today</p>
+      </div>
+    </div>
+
+    <div class="auth-form-container">
+
+      <h2 class="auth-title">Signup</h2>
+
+      <div
+        *ngIf="errorMessage"
+        class="auth-error-alert"
+        id="signupErrorMessage"
+        role="alert"
+      >
+        {{ errorMessage }}
+      </div>
+
+<form (ngSubmit)="signup()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="username">
+          Username
+        </label>
+
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          placeholder="Choose a username"
+          [(ngModel)]="user.username"
+          maxlength="50"
+          required
+        />
+
+        <div
+          *ngIf="submitted && !user.username"
+          class="validation-error"
+          id="usernameRequiredError"
+        >
+          Username is required
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            user.username &&
+            !usernameRegex.test(user.username)
+          "
+          class="validation-error"
+          id="usernameFormatError"
+        >
+          Username must be 3 to 50 characters and contain only letters,
+          numbers, spaces, and underscores
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">
+          Email
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="Enter your email"
+          [(ngModel)]="user.email"
+          maxlength="100"
+          required
+        />
+
+        <div
+          *ngIf="submitted && !user.email"
+          class="validation-error"
+          id="emailRequiredError"
+        >
+          Email is required
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            user.email &&
+            !emailRegex.test(user.email)
+          "
+          class="validation-error"
+          id="emailFormatError"
+        >
+          Please enter a valid email address
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="mobileNumber">
+          Mobile Number
+        </label>
+
+        <input
+          type="text"
+          id="mobileNumber"
+          name="mobileNumber"
+          class="form-control"
+          placeholder="Enter a 10-digit mobile number"
+          [(ngModel)]="user.mobileNumber"
+          inputmode="numeric"
+          maxlength="10"
+          required
+        />
+
+        <div
+          *ngIf="submitted && !user.mobileNumber"
+          class="validation-error"
+          id="mobileRequiredError"
+        >
+          Mobile number is required
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            user.mobileNumber &&
+            !mobileRegex.test(user.mobileNumber)
+          "
+          class="validation-error"
+          id="mobileFormatError"
+        >
+          Mobile number must contain exactly 10 digits
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Enter 8 to 20 characters"
+          [(ngModel)]="user.password"
+          minlength="8"
+          maxlength="20"
+          required
+        />
+
+        <div
+          *ngIf="submitted && !user.password"
+          class="validation-error"
+          id="passwordRequiredError"
+        >
+          Password is required
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            user.password &&
+            (user.password.length < 8 || user.password.length > 20)
+          "
+          class="validation-error"
+          id="passwordLengthError"
+        >
+          Password must be between 8 and 20 characters
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            user.password &&
+            user.password.length >= 8 &&
+            user.password.length <= 20 &&
+            !passwordRegex.test(user.password)
+          "
+          class="validation-error"
+          id="passwordStrengthError"
+        >
+          Password must contain at least one letter and one number, and no spaces
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">
+          Confirm Password
+        </label>
+
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          class="form-control"
+          placeholder="Re-enter your password"
+          [(ngModel)]="confirmPassword"
+          minlength="8"
+          maxlength="20"
+          required
+        />
+
+        <div
+          *ngIf="submitted && !confirmPassword"
+          class="validation-error"
+          id="confirmPasswordRequiredError"
+        >
+          Confirm password is required
+        </div>
+
+        <div
+          *ngIf="
+            submitted &&
+            confirmPassword &&
+            user.password !== confirmPassword
+          "
+          class="validation-error"
+          id="passwordMatchError"
+        >
+          Passwords do not match
+        </div>
+      </div>
+
+      <!-- <div class="form-group">
+        <label class="form-label" for="userRole">
+          Role
+        </label>
+
+        <select
+          id="userRole"
+          name="userRole"
+          class="form-control"
+          [(ngModel)]="user.userRole"
+          required
+        >
+          <option value="" disabled>Select a role</option>
+          <option value="USER">User</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+
+        <div
+          *ngIf="submitted && !user.userRole"
+          class="validation-error"
+          id="roleRequiredError"
+        >
+          Please select a role
+        </div>
+      </div> -->
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-block"
+        id="signupButton"
+        [disabled]="loading"
+      >
+        <span *ngIf="!loading">Signup</span>
+        <span *ngIf="loading">Signing up...</span>
+      </button>
+
+      <div class="oauth-divider">
+        <span>or</span>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-google btn-block"
+        id="googleSignupButton"
+        [disabled]="loading"
+        (click)="continueWithGoogle()"
+      >
+        Continue with Google
+      </button>
+
+      <div class="auth-switch-link">
+        <span>Already have an account? </span>
+
+        <a
+          class="signup-link"
+          id="loginLink"
+          role="button"
+          tabindex="0"
+          (click)="goToLogin()"
+          (keydown.enter)="goToLogin()"
+        >
+          Login
+        </a>
+      </div>
+    </form>
+      </div>
+
+
+    
+  </div>
+</div>
+
+<div
+  *ngIf="showSuccessModal"
+  class="modal-overlay"
+  id="signupSuccessModal"
+>
+  <div class="modal-content">
+    <div class="modal-icon">✓</div>
+
+    <h3>User Registration Successful</h3>
+
+    <p>Your account has been created successfully.</p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="modalOkButton"
+        (click)="onModalOk()"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+
+

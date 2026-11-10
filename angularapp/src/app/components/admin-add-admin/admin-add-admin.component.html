@@ -1,0 +1,163 @@
+<app-adminnav></app-adminnav>
+
+<div class="page-container">
+  <div class="admin-grid">
+
+    <!-- ===== Create new admin ===== -->
+    <div class="admin-card">
+      <h2 class="form-heading">Add New Admin</h2>
+
+      <div *ngIf="createError" class="alert-error" id="createAdminError">{{ createError }}</div>
+
+      <form (ngSubmit)="createAdmin()" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adminUsername">Username <span class="required-star">*</span></label>
+          <input type="text" id="adminUsername" name="adminUsername" class="form-control"
+                 placeholder="Admin username" [(ngModel)]="newAdmin.username" maxlength="50" required />
+          <div *ngIf="submitted && !newAdmin.username" class="validation-error">Username is required</div>
+          <div *ngIf="submitted && usernameInvalid" class="validation-error" id="adminUsernameFormatError">
+            Username must be 3 to 50 characters: letters, numbers, spaces and underscores only
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Email <span class="required-star">*</span></label>
+          <input type="email" id="adminEmail" name="adminEmail" class="form-control"
+                 placeholder="admin@example.com" [(ngModel)]="newAdmin.email" maxlength="100" required />
+          <div *ngIf="submitted && !newAdmin.email" class="validation-error">Email is required</div>
+          <div *ngIf="submitted && newAdmin.email && !emailRegex.test(newAdmin.email)" class="validation-error">
+            Please enter a valid email format
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminMobile">Mobile Number <span class="required-star">*</span></label>
+          <input type="text" id="adminMobile" name="adminMobile" class="form-control"
+                 placeholder="10-digit mobile number" [(ngModel)]="newAdmin.mobileNumber" inputmode="numeric" maxlength="10" required />
+          <div *ngIf="submitted && !newAdmin.mobileNumber" class="validation-error">Mobile Number is required</div>
+          <div *ngIf="submitted && newAdmin.mobileNumber && !mobileRegex.test(newAdmin.mobileNumber)" class="validation-error">
+            Mobile number must be exactly 10 digits
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password <span class="required-star">*</span></label>
+          <input type="password" id="adminPassword" name="adminPassword" class="form-control"
+                 placeholder="8 to 20 characters" [(ngModel)]="newAdmin.password" maxlength="20" required />
+          <div *ngIf="submitted && !newAdmin.password" class="validation-error">Password is required</div>
+          <div *ngIf="submitted && newAdmin.password && (newAdmin.password.length < 8 || newAdmin.password.length > 20)" class="validation-error">
+            Password must be between 8 and 20 characters
+          </div>
+          <div *ngIf="submitted && passwordTooWeak" class="validation-error" id="adminPasswordStrengthError">
+            Password must contain at least one letter and one number, and no spaces
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminConfirmPassword">Confirm Password <span class="required-star">*</span></label>
+          <input type="password" id="adminConfirmPassword" name="adminConfirmPassword" class="form-control"
+                 placeholder="Re-enter password" [(ngModel)]="confirmPassword" required />
+          <div *ngIf="submitted && !confirmPassword" class="validation-error">Confirm Password is required</div>
+          <div *ngIf="submitted && confirmPassword && newAdmin.password !== confirmPassword" class="validation-error">
+            Passwords do not match
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold" id="createAdminButton" [disabled]="creating">
+          {{ creating ? 'Creating...' : 'Create Admin' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- ===== Promote existing user ===== -->
+    <div class="admin-card">
+      <h2 class="form-heading">Promote Existing User</h2>
+
+      <div *ngIf="promoteError" class="alert-error" id="promoteError">{{ promoteError }}</div>
+
+      <div *ngIf="regularUsers.length === 0" class="empty-note">No regular users to promote.</div>
+
+      <div *ngIf="regularUsers.length > 0">
+        <div class="form-group search-wrap">
+          <label class="form-label" for="userSearch">Search User <span class="required-star">*</span></label>
+          <input type="text" id="userSearch" class="form-control" autocomplete="off"
+                 placeholder="Type a name or email" [(ngModel)]="searchTerm" />
+
+          <ul class="search-results" *ngIf="searchResults.length > 0">
+            <li *ngFor="let u of searchResults" (click)="selectUser(u)">
+              <span class="result-name">{{ u.username }}</span>
+              <span class="result-email">{{ u.email }}</span>
+            </li>
+          </ul>
+
+          <div *ngIf="searchTerm && searchResults.length === 0" class="empty-note">No matching users.</div>
+        </div>
+
+        <div *ngIf="selectedUserId" class="selected-user">
+          Selected: <strong>{{ selectedUserName() }}</strong>
+          <button type="button" class="link-btn" (click)="clearSelection()">Change</button>
+        </div>
+
+        <button type="button" class="btn-gold" id="promoteButton" (click)="openPromoteModal()">
+          Promote to Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== Current admins ===== -->
+    <div class="admin-card admin-card-wide">
+      <h2 class="form-heading">Current Admins</h2>
+
+      <div *ngIf="loadError" class="alert-error">{{ loadError }}</div>
+
+      <div *ngIf="!loadError && admins.length === 0" class="empty-note">No admins found.</div>
+
+      <div class="table-wrap" *ngIf="admins.length > 0">
+        <table class="admin-table" id="adminTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Mobile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of admins; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ a.username }}</td>
+              <td>{{ a.email }}</td>
+              <td>{{ a.mobileNumber }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Promote confirmation modal -->
+<div *ngIf="showPromoteModal" class="modal-overlay" id="promoteConfirmModal">
+  <div class="modal-content">
+    <h3>Make this user an admin?</h3>
+    <p>{{ selectedUserName() }} will get full admin access.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" (click)="confirmPromote()" [disabled]="promoting" id="confirmPromoteButton">
+        {{ promoting ? 'Promoting...' : 'Yes, Promote' }}
+      </button>
+      <button class="btn btn-secondary" (click)="cancelPromote()" id="cancelPromoteButton">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success modal -->
+<div *ngIf="showSuccessModal" class="modal-overlay" id="adminSuccessModal">
+  <div class="modal-content">
+    <div class="modal-icon">✓</div>
+    <h3>Success</h3>
+    <p>{{ successMessage }}</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" (click)="closeSuccessModal()" id="adminSuccessOkButton">Ok</button>
+    </div>
+  </div>
+</div>

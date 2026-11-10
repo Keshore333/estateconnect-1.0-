@@ -1,0 +1,99 @@
+
+<app-usernav></app-usernav>
+
+<div class="page-container">
+  <div class="feedback-form-card">
+    <h2 class="form-heading">Submit Feedback</h2>
+
+    <form (ngSubmit)="submitFeedback()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="feedbackText">Message: <span class="required-star">*</span></label>
+        <textarea
+          id="feedbackText"
+          name="feedbackText"
+          class="form-control"
+          placeholder="e.g. Hey, I love your Service.!"
+          [(ngModel)]="feedbackText"
+          rows="3"
+          [attr.maxlength]="rules.textMax"
+          required
+        ></textarea>
+        <div *ngIf="submitted && !feedbackText" class="validation-error">Message is required</div>
+        <div *ngIf="submitted && textLengthInvalid" class="validation-error" id="feedbackLengthError">
+          Message must be between {{ rules.feedbackMin }} and {{ rules.textMax }} characters
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="feedbackDate">Date:</label>
+        <input
+          type="date"
+          id="feedbackDate"
+          name="date"
+          class="form-control"
+          [(ngModel)]="date"
+          [max]="maxDate"
+          required
+        />
+        <div *ngIf="submitted && dateMissing" class="validation-error" id="feedbackDateRequiredError">Date is required</div>
+        <div *ngIf="submitted && dateInFuture" class="validation-error" id="feedbackDateFutureError">Date cannot be in the future</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="feedbackCategory">Category: <span class="required-star">*</span></label>
+        <select
+          id="feedbackCategory"
+          name="category"
+          class="form-control"
+          [(ngModel)]="category"
+          required
+        >
+          <option value="Service">Service</option>
+          <option value="Pricing">Pricing</option>
+          <option value="Quality">Quality</option>
+        </select>
+        <div *ngIf="submitted && categoryInvalid" class="validation-error">Please select a category</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="feedbackProperty">Property:</label>
+        <select
+          id="feedbackProperty"
+          name="propertyId"
+          class="form-control"
+          [(ngModel)]="selectedPropertyId"
+        >
+          <option [ngValue]="null">Select a property</option>
+          <option *ngFor="let p of properties" [ngValue]="p.propertyId">
+            {{ p.title }}
+          </option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-submit-feedback" id="submitFeedbackBtn" [disabled]="loading">
+        <span *ngIf="!loading">Submit Feedback</span>
+        <span *ngIf="loading">Submitting...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Failure Modal matching screenshot page 41 -->
+<div *ngIf="showErrorModal" class="modal-overlay" id="feedbackErrorModal">
+  <div class="modal-card">
+    <p class="modal-err-text">Failed to submit feedback. Please try again.</p>
+    <div class="modal-btn-row">
+      <button class="btn btn-modal-ok" (click)="closeErrorModal()" id="closeErrorModalBtn">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal matching screenshot page 42 -->
+<div *ngIf="showSuccessModal" class="modal-overlay" id="feedbackSuccessModal">
+  <div class="modal-card">
+    <p class="modal-ok-text">Feedback submitted successfully!</p>
+    <div class="modal-btn-row">
+      <button class="btn btn-modal-ok" (click)="onSuccessModalOk()" id="feedbackSuccessOkBtn">OK</button>
+    </div>
+  </div>
+</div>
